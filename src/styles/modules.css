@@ -1,0 +1,917 @@
+/* Main Module Container for App.tsx */
+.module-container {
+  padding: 3rem;
+  border-radius: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  margin-top: 2rem;
+}
+
+/* Modal styles for Project details */
+.project-modal-content {
+  background: #1a1a1a;
+  width: 90%;
+  max-width: 48rem;
+  max-height: 85vh;
+  border-radius: 1.5rem;
+  overflow-y: auto;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.project-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Task Card Component */
+.task-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.task-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+.task-card.task-card-selected {
+  border-color: white;
+  box-shadow: 0 0 0 1px white;
+  background: rgba(255, 255, 255, 0.1);
+}
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+.task-card-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: 0;
+}
+.task-card-done-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+}
+.task-card-note {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.task-card-progress-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+.task-card-progress-value {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Analytics Module */
+.analytics-module {
+  max-width: 56rem;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+  width: 100%;
+}
+.analytics-header {
+  margin-bottom: 2rem;
+}
+.analytics-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.analytics-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.25rem;
+}
+
+/* Projects Module */
+.projects-module {
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+}
+.projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.projects-title-container h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0;
+}
+.projects-title-container p {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.25rem;
+}
+.btn-primary {
+  background: white;
+  color: black;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-primary:hover {
+  background: #f0f0f0;
+}
+.btn-secondary {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+.projects-create-form {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: zoomIn 0.3s ease;
+}
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.form-input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+}
+.form-input:focus {
+  outline: 1px solid white;
+}
+select.form-input option {
+  background: #222;
+  color: #fff;
+}
+
+/* Date Picker Styles */
+.date-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Two classes, to win over the icon library's own size */
+.date-input-wrapper .date-input-icon {
+  position: absolute;
+  left: 0.8rem;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 1.2rem;
+}
+
+.date-input-styled {
+  width: 100%;
+  padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: white;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.date-input-styled:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.date-input-styled:focus {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* For dark inputs on light background (like the task form) */
+.date-input-light {
+  background-color: #f2f2f2;
+  border: 1px solid #e0e0e0;
+  color: #555;
+  color-scheme: light;
+}
+.date-input-light:hover {
+  background-color: #eaeaea;
+  border-color: #d0d0d0;
+}
+.date-input-light:focus {
+  background-color: #ffffff;
+  border-color: #c61c1cff;
+  box-shadow: 0 0 0 2px rgba(198, 28, 28, 0.1);
+}
+.date-input-light-wrapper .date-input-icon {
+  color: #888;
+}
+
+/* Hide default browser calendar icon and make entire input clickable for the picker */
+.date-input-styled::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.projects-empty {
+  text-align: center;
+  padding: 3rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+.projects-empty p {
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+}
+.projects-empty button {
+  color: white;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.projects-empty button:hover {
+  text-decoration: underline;
+}
+
+/* Table */
+.table-container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  overflow-x: auto;
+}
+.projects-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.projects-table th {
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+.projects-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+.projects-table tr:last-child td {
+  border-bottom: none;
+}
+.projects-table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.project-name {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  margin-bottom: 0.125rem;
+}
+.project-date {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+.badge-draft {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+.badge-completed {
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+}
+.badge-running {
+  background: rgba(96, 165, 250, 0.2);
+  color: #60a5fa;
+}
+
+.projects-table td.tasks-count {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.completion-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.progress-container {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease-out;
+}
+.progress-bar.blue {
+  background: #3b82f6;
+}
+.progress-bar.green {
+  background: #4caf50;
+}
+.completion-pct {
+  font-size: 0.875rem;
+  font-weight: 600;
+  width: 2.5rem;
+  text-align: right;
+}
+
+/* Project Details specific additions */
+.projects-detail-header {
+  margin-bottom: 2rem;
+}
+.projects-detail-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+.projects-detail-desc {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.tasks-header h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: serif;
+  margin: 0;
+}
+
+.tasks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.tasks-empty {
+  padding: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Kanban Board */
+.kanban-board {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  min-height: 500px;
+}
+.kanban-column {
+  flex: 1;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.kanban-column-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kanban-column-count {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+}
+.kanban-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.kanban-task-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.kanban-task-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.kanban-task-title {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+.kanban-task-meta {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Analytics Additions */
+.analytics-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.analytics-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+.analytics-card-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+}
+.analytics-card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  font-family: monospace;
+  letter-spacing: -0.02em;
+}
+.analytics-card-unit {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: 0.25rem;
+}
+.analytics-card-trend {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+.trend-up {
+  color: #34d399;
+} /* Emerald */
+.trend-down {
+  color: #f87171;
+} /* Red */
+.trend-neutral {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.analytics-chart-container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.analytics-chart-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.analytics-card-name {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.analytics-chart-title small {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+.analytics-chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.analytics-chart-row .analytics-chart-container {
+  margin-bottom: 0;
+  min-width: 0;
+}
+.analytics-chart {
+  display: flex;
+}
+.analytics-chart-empty {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+.analytics-legend {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+}
+.analytics-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.analytics-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.analytics-legend-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loading and failed states, shared by every tab */
+.skeleton {
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.14);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+.load-error {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+.load-error p {
+  margin: 0 0 1rem;
+}
+
+/* Projects toolbar */
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.projects-toolbar .form-input {
+  width: 150px;
+  cursor: pointer;
+}
+.view-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+.view-toggle button {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.view-toggle button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #000000;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.project-tag {
+  display: inline-block;
+  max-width: 140px;
+  padding: 0.2rem 0.6rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #444444;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.project-chips .project-tag {
+  max-width: 220px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.form-label .form-input {
+  margin-top: 0.5rem;
+}
+.color-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: none;
+}
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.color-swatch[aria-pressed="true"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.projects-table tbody tr {
+  cursor: pointer;
+}
+.project-name-done,
+.kanban-task-done .kanban-task-title {
+  text-decoration: line-through;
+}
+.project-name-done {
+  color: #aaaaaa;
+}
+.table-muted {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+}
+.kanban-column-over {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+}
+.kanban-task-done {
+  opacity: 0.7;
+}
+.kanban-task-dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  border: 1px dashed #ffffff;
+}
+
+.task-details {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  color: #444444;
+  border-radius: 12px;
+}
+.task-details-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.task-details-header h2 {
+  flex: 1;
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.task-details-header button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: #444444;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.task-details-header button.danger {
+  color: #cf1322;
+  border-color: #ffccc7;
+}
+.task-details dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.8rem 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.task-details dt {
+  font-weight: 600;
+  color: #666666;
+}
+.task-details dd {
+  margin: 0;
+}
+.task-details .badge-draft {
+  background: #e8e8e8;
+  color: #555555;
+}
+.task-details .badge-running {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.task-details .badge-completed {
+  background: #d1fae5;
+  color: #047857;
+}
+.task-details-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .module-container {
+    padding: 1.25rem;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .kanban-board {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .kanban-column {
+    min-width: 0;
+  }
+  .project-modal-content {
+    padding: 1.5rem;
+  }
+}
